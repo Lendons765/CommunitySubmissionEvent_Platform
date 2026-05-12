@@ -3,7 +3,109 @@
     ViewBag.Title = "Join Or Create a Community!";
 }
 
-<h2>JoinOrCreateCommunityForm</h2>
+<link rel="stylesheet" href="~/Content/Community.css" />
+<li class="nav-item">
+    <a class="nav-link logout-link d-flex align-items-center gap-1"
+       href="@Url.Action("Logout", "Client")" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</li>
 
-<a href="@Url.Action("CreateCommunity","Community")" class="btn ce-btn-ghost">Create Community</a>
-<a href="@Url.Action("JoinCommunity","Community")" class="btn ce-btn-ghost">Join A Community</a>
+<div class="com-wrap">
+
+    <div class="com-hero">
+        <h1>Communities</h1>
+        <p>Create a new community or join one with an invite code</p>
+    </div>
+
+
+    <div class="com-grid">
+
+        <div class="com-card">
+            <div class="com-card-icon icon-create">
+                <i class="fa fa-plus"></i>
+            </div>
+            <h2>Create a community</h2>
+            <p>Start your own community and invite members with a unique auto-generated code.</p>
+            <ul class="com-steps">
+                <li><span class="step-num">1</span> Fill in the community name and details</li>
+                <li><span class="step-num">2</span> A unique invite code is auto-generated</li>
+                <li><span class="step-num">3</span> Share the code with your members</li>
+            </ul>
+            <a href="@Url.Action("Create", "Community")" class="com-btn btn-create">
+                <i class="fa fa-plus"></i> Create community
+            </a>
+        </div>
+
+        <div class="com-card">
+            <div class="com-card-icon icon-join">
+                <i class="fa fa-sign-in"></i>
+            </div>
+            <h2>Join a community</h2>
+            <p>Have an invite code? Enter it to join an existing community.</p>
+            <ul class="com-steps">
+                <li><span class="step-num step-green">1</span> Get an invite code from a community admin</li>
+                <li><span class="step-num step-green">2</span> Enter the code on the join page</li>
+                <li><span class="step-num step-green">3</span> You're in — start participating!</li>
+            </ul>
+            <a href="@Url.Action("Join", "Community")" class="com-btn btn-join">
+                <i class="fa fa-sign-in"></i> Join a community
+            </a>
+        </div>
+
+    </div>
+
+    <div class="com-divider">
+        <span>existing communities</span>
+    </div>
+
+    <p class="com-list-title">Recently created</p>
+
+    <div class="com-list" id="communityList">
+        <p class="text-muted">Loading...</p>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            loadCommunities();
+        });
+
+        function loadCommunities() {
+            $.ajax({
+                url: "/Community/GetAllCommunities",
+                type: "GET",
+                success: function (response) {
+                    if (response.success) {
+                        let html = '';
+                        $.each(response.data, function (i, item) {
+                            let initials = item.name.substring(0, 2).toUpperCase();
+                            let badgeClass = item.privacy === 'public' ? 'badge-public' : 'badge-private';
+                            let badgeText = item.privacy === 'public' ? 'Public' : 'Private';
+
+                            html += `
+                                <div class="com-list-item">
+                                    <div class="com-list-left">
+                                        <div class="com-list-avatar">${initials}</div>
+                                        <div>
+                                            <div class="com-list-name">${item.name}</div>
+                                            <div class="com-list-meta">${item.created_date}</div>
+                                        </div>
+                                    </div>
+                                    <span class="com-badge ${badgeClass}">${badgeText}</span>
+                                </div>`;
+                        });
+                        $('#communityList').html(html);
+                    } else {
+                        $('#communityList').html('<p class="text-muted">No communities found.</p>');
+                    }
+                },
+                error: function () {
+                    $('#communityList').html('<p class="text-muted">Failed to load communities.</p>');
+                }
+            });
+        }
+    </script>
+}

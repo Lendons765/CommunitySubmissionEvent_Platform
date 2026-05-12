@@ -1,0 +1,93 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Communities";
+}
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th style="width: 5%;">#</th>
+            <th style="width: 20%;">Community Name</th>
+            <th style="width: 30%;">Description</th>
+            <th style="width: 15%;">Requested By</th>
+            <th style="width: 10%;">Privacy</th>
+            <th style="width: 10%;">Status</th>
+            <th style="width: 10%;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (ViewBag.PendingList != null && ViewBag.PendingList.Rows.Count > 0)
+        {
+            foreach (System.Data.DataRow item in ViewBag.PendingList.Rows)
+            {
+                <tr>
+                    <td>@item["community_id"]</td>
+                    <td>@item["name"]</td>
+                    <td>@item["description"]</td>
+                    <td>@item["firstname"] @item["lastname"]</td>
+                    <td>
+                        @if (item["privacy"].ToString() == "public")
+                        {
+                            <span class="badge bg-info text-dark">
+                                <i class="bi bi-globe"></i> Public
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                <i class="bi bi-lock"></i> Private
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            <i class="bi bi-hourglass-split"></i> Pending
+                        </span>
+                    </td>
+                    <td>
+                        <!-- Approve -->
+                        <form action="@Url.Action("ApproveCommunity", "Admin")" method="post"
+                              style="display:inline;"
+                              onsubmit="return confirm('Approve this community?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="community_id" value="@item["community_id"]" />
+                            <button type="submit" class="btn btn-sm btn-success">
+                                <i class="bi bi-check-circle"></i> Approve
+                            </button>
+                        </form>
+
+                        <!-- Reject -->
+                        <form action="@Url.Action("RejectCommunity", "Admin")" method="post"
+                              style="display:inline;"
+                              onsubmit="return confirm('Reject this community request?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="community_id" value="@item["community_id"]" />
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-x-circle"></i> Reject
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted py-4">
+                    <i class="bi bi-inbox"></i> No pending community requests.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

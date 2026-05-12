@@ -1,0 +1,73 @@
+﻿
+@{
+    ViewBag.Title = "EditEvent";
+}
+
+<h2>Edit Event</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@{
+    var e = ViewBag.EventData as System.Data.DataRow;
+}
+
+<form method="post" action="@Url.Action("EditEvent", "Admin")">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="event_id" value="@e["event_id"]" />
+
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" value="@e["title"]" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="4">@e["description"]</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input type="text" name="category" class="form-control" value="@e["category"]" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Event Date</label>
+            <input type="date" name="event_date" class="form-control"
+                   value="@Convert.ToDateTime(e["event_date"]).ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Event Time</label>
+            <input type="time" name="event_time" class="form-control" value="@e["event_time"]" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input type="text" name="location" class="form-control" value="@e["location"]" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Image</label>
+        <input type="file" name="image_path" class="form-control" />
+        @if (e["image_url"] != DBNull.Value && !string.IsNullOrEmpty(e["image_url"].ToString()))
+        {
+            <img src="@e["image_url"]" class="mt-2 img-thumbnail" style="max-height: 150px;" />
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-save"></i> Save Changes
+    </button>
+    <a href="@Url.Action("Event", "Admin")" class="btn btn-secondary">
+        <i class="bi bi-x-circle"></i> Cancel
+    </a>
+</form>
+

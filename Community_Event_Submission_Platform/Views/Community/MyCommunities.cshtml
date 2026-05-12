@@ -1,0 +1,184 @@
+﻿
+@{
+    ViewBag.Title = "MyCommunities";
+}
+<link rel="stylesheet" href="~/Content/MyCommunities.css" />
+
+
+<li class="nav-item">
+    <a class="nav-link logout-link d-flex align-items-center gap-1"
+       href="@Url.Action("Logout", "Client")" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</li>
+
+<div class="mc-wrap">
+
+    <div class="mc-hero">
+        <h1>My Communities</h1>
+        <p>Communities you have joined</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="mc-alert-success">
+            <i class="fa fa-check-circle"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="mc-list" id="communityList">
+        <p class="text-muted">Loading...</p>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            loadMyCommunities();
+        });
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+
+            if (dateStr.indexOf('/Date(') !== -1) {
+                let ms = parseInt(dateStr.replace('/Date(', '').replace(')/', ''));
+                let date = new Date(ms);
+
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+
+            return dateStr;
+        }
+
+        function loadMyCommunities() {
+
+            $.ajax({
+                url: "/Community/GetJoinedCommunities",
+                type: "GET",
+
+                success: function (response) {
+
+                    if (response.success) {
+
+                        let html = '';
+
+                        $.each(response.data, function (i, item) {
+
+                            let initials =
+                                item.community_name.substring(0, 2).toUpperCase();
+
+                            let isOwner = item.is_owner == 1;
+
+                            // Role badge
+                            let roleBadge = isOwner
+                                ? `<span class="mc-badge badge-owner">
+                                            Owner
+                                       </span>`
+                                : `<span class="mc-badge badge-member">
+                                            Member
+                                       </span>`;
+
+                            // Status badge
+                            let statusBadge = '';
+
+                            if (item.status === 'approved') {
+
+                                statusBadge = `
+                                        <span class="mc-badge badge-approved">
+                                            <i class="fa fa-check"></i> Approved
+                                        </span>`;
+                            }
+                            else if (item.status === 'pending') {
+
+                                statusBadge = `
+                                        <span class="mc-badge badge-pending">
+                                            <i class="fa fa-clock-o"></i> Pending
+                                        </span>`;
+                            }
+
+                            // Read-only View button
+                            let viewBtn = `
+                                    <a href="/Community/Details?id=${item.community_id}"
+                                       class="mc-btn-events">
+
+                                        <i class="fa fa-eye"></i>
+                                        View Community
+                                    </a>`;
+
+                            html += `
+                                    <div class="mc-card"
+                                         id="community-${item.community_id}">
+
+                                        <div class="mc-card-left">
+
+                                            <div class="mc-avatar">
+                                                ${initials}
+                                            </div>
+
+                                            <div class="mc-info">
+
+                                                <div class="mc-name">
+                                                    ${item.community_name}
+                                                </div>
+
+                                                <div class="mc-desc">
+                                                    ${item.community_description ?? ''}
+                                                </div>
+
+                                                <div class="mc-meta">
+                                                    Created:
+                                                    ${formatDate(item.created_date)}
+                                                </div>
+
+                                                <div class="mc-badges">
+                                                    ${roleBadge}
+                                                    ${statusBadge}
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="mc-card-right">
+                                            ${viewBtn}
+                                        </div>
+
+                                    </div>`;
+                        });
+
+                        $('#communityList').html(html);
+                    }
+                    else {
+
+                        $('#communityList').html(`
+                                <div class="mc-empty">
+
+                                    <i class="fa fa-users fa-3x"></i>
+
+                                    <p>${response.message}</p>
+
+                                    <a href="/Community/JoinOrCreateCommunityForm"
+                                       class="mc-btn-join">
+
+                                        Join a community
+
+                                    </a>
+
+                                </div>`);
+                    }
+                },
+
+                error: function () {
+
+                    $('#communityList').html(
+                        '<p class="text-muted">Failed to load communities.</p>'
+                    );
+                }
+            });
+        }
+    </script>
+}
