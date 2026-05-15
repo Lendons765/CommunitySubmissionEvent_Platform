@@ -1,48 +1,110 @@
 ﻿@model Community_Event_Submission_Platform.Models.Community
+
 @{
     ViewBag.Title = "Create Community";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <div class="card p-4">
-            <h5 class="fw-bold mb-4">
-                <i class="bi bi-plus-circle me-2 text-primary"></i>Create Community
-            </h5>
+<link rel="stylesheet" href="~/Content/Community/Create.css" />
 
-            @if (ViewBag.Message != null)
-            {
-                <div class="alert alert-danger">
-                    <i class="bi bi-exclamation-circle me-1"></i> @ViewBag.Message
-                </div>
-            }
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mx-auto mt-3" style="max-width:560px;" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
-            @using (Html.BeginForm("CreateCommunity", "Community", FormMethod.Post))
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mx-auto mt-3" style="max-width:560px;" role="alert">
+        <i class="bi bi-exclamation-circle-fill me-2"></i> @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mx-auto mt-3" style="max-width:560px;" role="alert">
+        <i class="bi bi-exclamation-circle-fill me-2"></i> @ViewBag.Message
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- ADD create-wrap class -->
+<div class="d-flex justify-content-center align-items-center py-5 create-wrap">
+
+    <!-- ADD create-card class -->
+    <div class="card border-0 shadow w-100 create-card" style="max-width: 560px;">
+
+        <!-- ADD create-bar class -->
+        <div class="create-bar"></div>
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="mb-4">
+                <!-- ADD create-badge class -->
+                <span class="badge bg-warning text-dark mb-2 create-badge">
+                    <i class="bi bi-shield-fill-check me-1"></i> Admin
+                </span>
+                <!-- ADD create-title class -->
+                <h4 class="fw-bold mb-1 create-title">Create a Community</h4>
+                <!-- ADD create-subtitle class -->
+                <p class="text-muted small mb-0 create-subtitle">
+                    Set up a new space for your members to gather and connect.
+                </p>
+            </div>
+
+            @using (Html.BeginForm("CreateCommunity", "Community", FormMethod.Post, new { @id = "createForm", @novalidate = "novalidate" }))
             {
                 @Html.AntiForgeryToken()
 
-                <div class="mb-3">
-                    @Html.LabelFor(m => m.name, "Community Name", new { @class = "form-label fw-semibold" })
-                    @Html.TextBoxFor(m => m.name, new { @class = "form-control", placeholder = "e.g. Tech Enthusiasts" })
+                <!-- ADD create-field class -->
+                <div class="mb-3 create-field">
+                    <label class="form-label fw-semibold small text-uppercase text-muted">
+                        Community Name <span class="text-danger">*</span>
+                    </label>
+                    @Html.TextBoxFor(m => m.name, new
+                    {
+                        @class = "form-control",
+                        @placeholder = "e.g. Tech Enthusiasts Manila",
+                        @autocomplete = "off",
+                        @id = "name"
+                    })
+                    <div class="invalid-feedback" id="name-required">Please fill up Community Name.</div>
                 </div>
 
-                <div class="mb-3">
-                    @Html.LabelFor(m => m.description, "Description", new { @class = "form-label fw-semibold" })
-                    @Html.TextAreaFor(m => m.description, 4, 0, new { @class = "form-control", placeholder = "What is this community about?" })
+                <!-- ADD create-field class -->
+                <div class="mb-3 create-field">
+                    <label class="form-label fw-semibold small text-uppercase text-muted">
+                        Description <span class="text-danger">*</span>
+                    </label>
+                    @Html.TextAreaFor(m => m.description, new
+                    {
+                        @class = "form-control",
+                        @placeholder = "What is this community about?",
+                        @rows = "3",
+                        @id = "description"
+                    })
+                    <div class="invalid-feedback" id="desc-required">Please fill up Description.</div>
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">Privacy</label>
-                    <div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="privacy" id="privPublic" value="public" checked>
+                <!-- ADD create-field class -->
+                <div class="mb-4 create-field">
+                    <label class="form-label fw-semibold small text-uppercase text-muted">
+                        Privacy
+                    </label>
+                    <div class="d-flex gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="privacy"
+                                   id="privPublic" value="public" checked />
                             <label class="form-check-label" for="privPublic">
                                 <i class="bi bi-globe me-1"></i>Public
                             </label>
                         </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="privacy" id="privPrivate" value="private">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="privacy"
+                                   id="privPrivate" value="private" />
                             <label class="form-check-label" for="privPrivate">
                                 <i class="bi bi-lock me-1"></i>Private
                             </label>
@@ -50,13 +112,65 @@
                     </div>
                 </div>
 
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary px-4">
-                        <i class="bi bi-check-lg me-1"></i>Create
-                    </button>
-                    <a href="@Url.Action("JoinOrCreateCommunityForm", "Community")" class="btn btn-outline-secondary">Cancel</a>
-                </div>
+                <hr class="my-4" />
+
+                <!-- ADD btn-create-submit class -->
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold btn-create-submit"
+                        id="submitBtn">
+                    <i class="bi bi-plus-circle me-2"></i>Create Community
+                </button>
             }
+
+            <!-- ADD create-back class -->
+            <a href="@Url.Action("JoinOrCreateCommunityForm", "Community")" class="create-back">
+                ← Back to Community Hub
+            </a>
         </div>
     </div>
 </div>
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+    document.getElementById('createForm').addEventListener('submit', function (e) {
+        var valid = true;
+        var name = document.getElementById('name');
+        var desc = document.getElementById('description');
+
+        if (!name.value.trim()) {
+            name.classList.add('is-invalid');
+            valid = false;
+        } else {
+            name.classList.remove('is-invalid');
+            name.classList.add('is-valid');
+        }
+
+        if (!desc.value.trim()) {
+            desc.classList.add('is-invalid');
+            valid = false;
+        } else {
+            desc.classList.remove('is-invalid');
+            desc.classList.add('is-valid');
+        }
+
+        if (!valid) e.preventDefault();
+    });
+
+    document.getElementById('name').addEventListener('input', function () {
+        if (this.value.trim()) {
+            this.classList.remove('is-invalid');
+            this.classList.add('is-valid');
+        } else {
+            this.classList.remove('is-valid');
+        }
+    });
+
+    document.getElementById('description').addEventListener('input', function () {
+        if (this.value.trim()) {
+            this.classList.remove('is-invalid');
+            this.classList.add('is-valid');
+        } else {
+            this.classList.remove('is-valid');
+        }
+    });
+</script>

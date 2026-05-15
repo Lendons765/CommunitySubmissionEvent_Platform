@@ -1,0 +1,458 @@
+﻿.com-wrap {
+    padding: 2rem 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Hero */
+.com-hero {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+    .com-hero h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0 0 8px;
+    }
+
+    .com-hero p {
+        font-size: 15px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+/* Grid */
+.com-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2rem;
+}
+
+/* Cards */
+.com-card {
+    background: #ffffff;
+    border: 0.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .com-card h2 {
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .com-card p {
+        font-size: 13px;
+        color: #6b7280;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+/* Icon */
+.com-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.icon-create {
+    background: #EEEDFE;
+    color: #534AB7;
+}
+
+.icon-join {
+    background: #E1F5EE;
+    color: #0F6E56;
+}
+
+/* Steps */
+.com-steps {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .com-steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+.step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #EEEDFE;
+    color: #534AB7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.step-green {
+    background: #E1F5EE;
+    color: #0F6E56;
+}
+
+/* Buttons */
+.com-btn {
+    display: block;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    margin-top: auto;
+    text-decoration: none;
+}
+
+.btn-create {
+    background: #534AB7;
+    color: #EEEDFE;
+}
+
+    .btn-create:hover {
+        background: #3C3489;
+        color: #EEEDFE;
+        text-decoration: none;
+    }
+
+.btn-join {
+    background: #0F6E56;
+    color: #E1F5EE;
+}
+
+    .btn-join:hover {
+        background: #085041;
+        color: #E1F5EE;
+        text-decoration: none;
+    }
+
+/* Divider */
+.com-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.5rem 0 1rem;
+}
+
+    .com-divider::before,
+    .com-divider::after {
+        content: '';
+        flex: 1;
+        height: 0.5px;
+        background: #e5e7eb;
+    }
+
+    .com-divider span {
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+/* List title */
+.com-list-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    margin: 0 0 10px;
+    letter-spacing: 0.3px;
+}
+
+/* Community list */
+.com-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.com-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 0.5px solid #e5e7eb;
+}
+
+.com-list-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.com-list-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #EEEDFE;
+    color: #534AB7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.com-list-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.com-list-meta {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 1px;
+}
+
+/* Badges */
+.com-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.badge-public {
+    background: #E1F5EE;
+    color: #0F6E56;
+}
+
+.badge-private {
+    background: #EEEDFE;
+    color: #534AB7;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .com-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── KEYFRAMES ─────────────────────────────────────────── */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes listItemIn {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── HERO ──────────────────────────────────────────────── */
+.com-hero {
+    animation: fadeSlideDown 0.5s ease both;
+}
+
+    .com-hero h1 {
+        animation: fadeSlideDown 0.5s ease 0.1s both;
+    }
+
+    .com-hero p {
+        animation: fadeSlideDown 0.5s ease 0.2s both;
+    }
+
+/* ── CARDS ─────────────────────────────────────────────── */
+.com-grid {
+    animation: fadeSlideUp 0.5s ease 0.15s both;
+}
+
+.com-card {
+    animation: scaleIn 0.4s ease both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .com-card:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .com-card:nth-child(2) {
+        animation-delay: 0.3s;
+    }
+
+    .com-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+/* ── CARD ICON ─────────────────────────────────────────── */
+.com-card-icon {
+    transition: transform 0.3s ease;
+}
+
+.com-card:hover .com-card-icon {
+    transform: scale(1.12) rotate(-4deg);
+}
+
+/* ── STEPS ─────────────────────────────────────────────── */
+.com-steps li {
+    animation: fadeSlideUp 0.4s ease both;
+    transition: transform 0.2s ease;
+}
+
+    .com-steps li:nth-child(1) {
+        animation-delay: 0.3s;
+    }
+
+    .com-steps li:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+
+    .com-steps li:nth-child(3) {
+        animation-delay: 0.5s;
+    }
+
+    .com-steps li:hover {
+        transform: translateX(4px);
+    }
+
+/* ── BUTTONS ───────────────────────────────────────────── */
+.com-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+    .com-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .com-btn:active {
+        transform: scale(0.96);
+        box-shadow: none;
+    }
+
+/* ── DIVIDER ───────────────────────────────────────────── */
+.com-divider {
+    animation: fadeIn 0.5s ease 0.4s both;
+}
+
+/* ── LIST TITLE ────────────────────────────────────────── */
+.com-list-title {
+    animation: fadeSlideUp 0.4s ease 0.45s both;
+}
+
+/* ── LIST ITEMS ────────────────────────────────────────── */
+.com-list-item {
+    animation: listItemIn 0.35s ease both;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .com-list-item:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .com-list-item:nth-child(2) {
+        animation-delay: 0.10s;
+    }
+
+    .com-list-item:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+
+    .com-list-item:nth-child(4) {
+        animation-delay: 0.20s;
+    }
+
+    .com-list-item:nth-child(5) {
+        animation-delay: 0.25s;
+    }
+
+    .com-list-item:nth-child(n+6) {
+        animation-delay: 0.30s;
+    }
+
+    .com-list-item:hover {
+        background: #f0f4ff;
+        transform: translateX(4px);
+        box-shadow: 2px 0 0 #0d6efd inset;
+    }
+
+/* ── AVATAR ────────────────────────────────────────────── */
+.com-list-avatar {
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.com-list-item:hover .com-list-avatar {
+    transform: scale(1.1);
+}
+
+/* ── BADGE ─────────────────────────────────────────────── */
+.com-badge {
+    transition: transform 0.2s ease;
+}
+
+    .com-badge:hover {
+        transform: scale(1.08);
+    }

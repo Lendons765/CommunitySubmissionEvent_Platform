@@ -3,7 +3,7 @@
     ViewBag.Title = "Join Or Create a Community!";
 }
 
-<link rel="stylesheet" href="~/Content/Community.css" />
+<link rel="stylesheet" href="~/Content/Community/JoinOrCreateCommunityForm.css" />
 <li class="nav-item">
     <a class="nav-link logout-link d-flex align-items-center gap-1"
        href="@Url.Action("Logout", "Client")" id="logoutBtn">
@@ -34,6 +34,9 @@
             </ul>
             <a href="@Url.Action("Create", "Community")" class="com-btn btn-create">
                 <i class="fa fa-plus"></i> Create community
+            </a>
+            <a href="@Url.Action("MyCommunity", "Community")" class="com-btn btn-create">
+                <i class="fa fa-plus"></i> Views Community
             </a>
         </div>
 
@@ -84,18 +87,24 @@
                             let initials = item.name.substring(0, 2).toUpperCase();
                             let badgeClass = item.privacy === 'public' ? 'badge-public' : 'badge-private';
                             let badgeText = item.privacy === 'public' ? 'Public' : 'Private';
+                            let ownerName = (item.owner_firstname ?? '') + ' ' + (item.owner_lastname ?? '');
+                            let createdDate = formatDate(item.created_date);
 
                             html += `
-                                <div class="com-list-item">
-                                    <div class="com-list-left">
-                                        <div class="com-list-avatar">${initials}</div>
-                                        <div>
-                                            <div class="com-list-name">${item.name}</div>
-                                            <div class="com-list-meta">${item.created_date}</div>
-                                        </div>
+                        <div class="com-list-item">
+                            <div class="com-list-left">
+                                <div class="com-list-avatar">${initials}</div>
+                                <div>
+                                    <div class="com-list-name">${item.name}</div>
+                                    <div class="com-list-meta">
+                                        <i class="fa fa-user me-1"></i> ${ownerName}
+                                        &nbsp;·&nbsp;
+                                        <i class="fa fa-calendar me-1"></i> ${createdDate}
                                     </div>
-                                    <span class="com-badge ${badgeClass}">${badgeText}</span>
-                                </div>`;
+                                </div>
+                            </div>
+                            <span class="com-badge ${badgeClass}">${badgeText}</span>
+                        </div>`;
                         });
                         $('#communityList').html(html);
                     } else {
@@ -107,5 +116,18 @@
                 }
             });
         }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            if (dateStr.indexOf('/Date(') !== -1) {
+                let ms = parseInt(dateStr.replace('/Date(', '').replace(')/', ''));
+                let date = new Date(ms);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric', month: 'short', day: 'numeric'
+                });
+            }
+            return dateStr;
+        }
+        
     </script>
 }

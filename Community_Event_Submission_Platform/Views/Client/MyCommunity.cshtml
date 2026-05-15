@@ -1,0 +1,321 @@
+﻿@{
+    ViewBag.Title = "MyCommunity";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommunityHub Events! - My Community</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="~/Content/UserInterface/client-home.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-calendar-event"></i> CommunityHub Events!
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+
+                    <!-- Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link profile-link dropdown-toggle d-flex align-items-center gap-2"
+                           href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> @ViewBag.Username
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end custom-dropdown">
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("MyProfile", "Client")">
+                                    <i class="bi bi-person me-2"></i>My Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("MyEvent", "Client")">
+                                    <i class="bi bi-calendar-event me-2"></i>My Events
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("MyCommunity", "Community")">
+                                    <i class="bi bi-people me-2"></i>My Community
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-gear me-2"></i>Settings
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Logout -->
+                    <li class="nav-item">
+                        <a class="nav-link logout-link d-flex align-items-center gap-1"
+                           href="@Url.Action("Logout", "Client")" id="logoutBtn">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content" style="max-width:860px;">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-2"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @* ── Hero Card ── *@
+        @if (ViewBag.CommunityList != null && ((System.Data.DataTable)ViewBag.CommunityList).Rows.Count > 0)
+        {
+            var community = ((System.Data.DataTable)ViewBag.CommunityList).Rows[0];
+            <div class="card border-0 shadow mb-4 rounded-4 overflow-hidden">
+                <div style="height:5px; background:linear-gradient(90deg,#0d6efd,#6610f2,#0dcaf0);"></div>
+                <div class="card-body p-4">
+                    <div class="row align-items-center g-4">
+                        <div class="col-md-7">
+                            <span class="badge bg-warning text-dark px-3 py-2 mb-3 fs-6">
+                                <i class="bi bi-shield-fill-check me-1"></i> Admin
+                            </span>
+                            <h3 class="fw-bold mb-1">@community["name"]</h3>
+                            <p class="text-muted mb-0">@community["description"]</p>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="rounded-4 p-3 border" style="background:#f0f4ff;">
+                                <div class="text-primary fw-semibold small text-uppercase mb-2">
+                                    <i class="bi bi-key-fill me-1"></i> Invite Code
+                                </div>
+                                <div class="font-monospace fw-bold text-primary mb-3"
+                                     style="font-size:1.5rem; letter-spacing:3px;">
+                                    @community["invite_code"]
+                                </div>
+                                <button class="btn btn-primary btn-sm px-3"
+                                        onclick="copyCode('@community["invite_code"]', this)">
+                                    <i class="bi bi-clipboard me-1"></i> Copy Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card border-0 shadow mb-4 rounded-4 text-center py-5">
+                <div class="card-body">
+                    <i class="bi bi-people fs-1 text-muted d-block mb-3"></i>
+                    <h5 class="fw-bold">No communities yet</h5>
+                    <p class="text-muted mb-3">You have not created any communities.</p>
+                    <a href="@Url.Action("Create", "Community")" class="btn btn-primary px-4">
+                        <i class="bi bi-plus-lg me-1"></i> Create Community
+                    </a>
+                </div>
+            </div>
+        }
+
+        @* ── Stats Row ── *@
+        <div class="row g-3 mb-4">
+            <div class="col-4">
+                <div class="card border-0 shadow-sm rounded-4 text-center py-3">
+                    <div class="card-body p-2">
+                        <i class="bi bi-people-fill fs-3 text-primary d-block mb-2"></i>
+                        <div class="fs-2 fw-bold">
+                            @(ViewBag.MemberList != null ? ((System.Data.DataTable)ViewBag.MemberList).Rows.Count : 0)
+                        </div>
+                        <div class="text-muted small fw-semibold text-uppercase" style="font-size:11px; letter-spacing:.5px;">
+                            Members
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card border-0 shadow-sm rounded-4 text-center py-3">
+                    <div class="card-body p-2">
+                        <i class="bi bi-calendar-event-fill fs-3 text-success d-block mb-2"></i>
+                        <div class="fs-2 fw-bold">
+                            @(ViewBag.EventList != null ? ((System.Data.DataTable)ViewBag.EventList).Rows.Count : 0)
+                        </div>
+                        <div class="text-muted small fw-semibold text-uppercase" style="font-size:11px; letter-spacing:.5px;">
+                            Events
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card border-0 shadow-sm rounded-4 text-center py-3">
+                    <div class="card-body p-2">
+                        <i class="bi bi-calendar3 fs-3 text-info d-block mb-2"></i>
+                        <div class="fw-bold small">
+                            @(ViewBag.CommunityList != null
+                                ? ((System.Data.DataTable)ViewBag.CommunityList).Rows[0]["created_date"].ToString().Substring(0, 10)
+                                : "—")
+                        </div>
+                        <div class="text-muted small fw-semibold text-uppercase" style="font-size:11px; letter-spacing:.5px;">
+                            Created
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* ── Members & Events Panels ── *@
+        <div class="row g-4 mb-4">
+
+            @* Members Panel *@
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-4 pb-2 px-4 d-flex align-items-center justify-content-between">
+                        <span class="fw-bold">
+                            <i class="bi bi-people-fill text-primary me-2"></i>Members
+                        </span>
+                        <span class="badge bg-primary rounded-pill">
+                            @(ViewBag.MemberList != null ? ((System.Data.DataTable)ViewBag.MemberList).Rows.Count : 0)
+                        </span>
+                    </div>
+                    <div class="card-body p-0">
+                        @if (ViewBag.MemberList != null && ((System.Data.DataTable)ViewBag.MemberList).Rows.Count > 0)
+                        {
+                            string[] bgColors = { "#0d6efd", "#6610f2", "#0dcaf0", "#198754", "#fd7e14" };
+                            int idx = 0;
+                            <ul class="list-group list-group-flush">
+                                @foreach (System.Data.DataRow m in ((System.Data.DataTable)ViewBag.MemberList).Rows)
+                                {
+                                    string initials = m["firstname"].ToString().Substring(0, 1)
+                                                    + m["lastname"].ToString().Substring(0, 1);
+                                    bool isAdmin = m["role"].ToString() == "admin";
+                                    string bg = bgColors[idx % bgColors.Length];
+                                    <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3 border-0 border-bottom">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0"
+                                             style="width:40px; height:40px; font-size:13px; background:@bg;">
+                                            @initials.ToUpper()
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-semibold">@m["firstname"] @m["lastname"]</div>
+                                        </div>
+                                        @if (isAdmin)
+                                        {
+                                            <span class="badge bg-warning text-dark px-3 py-2">
+                                                <i class="bi bi-shield-fill me-1"></i>Admin
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success px-3 py-2">
+                                                <i class="bi bi-person-fill me-1"></i>User
+                                            </span>
+                                        }
+                                    </li>
+                                    idx++;
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <div class="text-center text-muted py-5">
+                                <i class="bi bi-person-plus fs-2 d-block mb-2"></i>
+                                <p class="mb-0">No members yet.</p>
+                                <small>Share your invite code to get started!</small>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @* Events Panel *@
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-4 pb-2 px-4 d-flex align-items-center justify-content-between">
+                        <span class="fw-bold">
+                            <i class="bi bi-calendar-event-fill text-success me-2"></i>Events
+                        </span>
+                        <span class="badge bg-success rounded-pill">
+                            @(ViewBag.EventList != null ? ((System.Data.DataTable)ViewBag.EventList).Rows.Count : 0)
+                        </span>
+                    </div>
+                    <div class="card-body p-0">
+                        @if (ViewBag.EventList != null && ((System.Data.DataTable)ViewBag.EventList).Rows.Count > 0)
+                        {
+                            <ul class="list-group list-group-flush">
+                                @foreach (System.Data.DataRow e in ((System.Data.DataTable)ViewBag.EventList).Rows)
+                                {
+                                    <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3 border-0 border-bottom">
+                                        <div class="rounded-circle bg-success flex-shrink-0"
+                                             style="width:10px; height:10px;"></div>
+                                        <span class="flex-grow-1 fw-semibold">@e["title"]</span>
+                                        <span class="badge bg-light text-muted border font-monospace">
+                                            @e["event_date"].ToString().Substring(0, 10)
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <div class="text-center text-muted py-5">
+                                <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+                                <p class="mb-0">No events submitted yet.</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @* ── Action Buttons ── *@
+        <div class="d-flex flex-wrap gap-2 pb-4">
+            <a href="@Url.Action("Create", "Event")" class="btn btn-primary px-4">
+                <i class="bi bi-plus-lg me-1"></i> Submit New Event
+            </a>
+            <a href="@Url.Action("Create", "Community")" class="btn btn-outline-primary px-4">
+                <i class="bi bi-people me-1"></i> Create Another
+            </a>
+            <a href="@Url.Action("Home", "Client")" class="btn btn-outline-secondary px-4">
+                <i class="bi bi-house me-1"></i> Back to Home
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Content/UserInterface/client-home.js"></script>
+
+    <script>
+        function copyCode(code, btn) {
+            navigator.clipboard.writeText(code).then(function () {
+                btn.innerHTML = '<i class="bi bi-check-lg me-1"></i> Copied!';
+                btn.classList.replace('btn-primary', 'btn-success');
+                setTimeout(function () {
+                    btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copy Code';
+                    btn.classList.replace('btn-success', 'btn-primary');
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,20 +1,80 @@
-﻿
+﻿@model Community_Event_Submission_Platform.Models.JoinCommunity
 @{
     ViewBag.Title = "Join";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
+<link rel="stylesheet" href="~/Content/Community/Join.css" />
 
+<div class="wrapper">
 
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card p-4 text-center">
-            <i class="bi bi-people-fill fs-1 text-primary mb-3 d-block"></i>
-            <h5 class="fw-bold mb-1">Join a Community</h5>
-            <p class="text-muted mb-4">
-                To join a community, please contact your community admin to be added as a member.
-            </p>
-            <a href="@Url.Action("MyCommunities", "Community")" class="btn btn-primary w-100 fw-semibold">
-                <i class="bi bi-arrow-left me-1"></i>Back to My Communities
-            </a>
-        </div>
+    <!-- Read-only notice -->
+    <div class="readonly-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        Read-only view — enter your invite code to request access
     </div>
+
+    <div class="card">
+        <h1>Join a <em>Community</em></h1>
+        <p class="subtitle">Have an invite code? Enter it below to become a member.</p>
+
+        <!-- Community preview (read-only info block) -->
+        <div class="info-block">
+            <div class="info-row">
+                <span class="info-label">Community</span>
+                <span class="info-value">@(ViewBag.CommunityName ?? "—")</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Description</span>
+                <span class="info-value">@(ViewBag.CommunityDescription ?? "Enter a valid code to preview community details.")</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Your Role</span>
+                <span class="info-value">
+                    <span class="badge badge-member">Member</span>
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Date Joining</span>
+                <span class="info-value">@DateTime.Now.ToString("MMMM dd, yyyy")</span>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("JoinCommunity", "Community", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-section">
+                <label class="form-label" for="invite_code">Invite Code</label>
+                <div class="input-group">
+                    @Html.TextBoxFor(m => m.invite_code, new
+                    {
+                        @placeholder = "XXXX-XXXX",
+                        id = "invite_code",
+                        maxlength = "9",
+                        autocomplete = "off",
+                        oninput = "formatCode(this)"
+                    })
+                </div>
+                <p class="hint">Ask the community admin for your invite code.</p>
+                @Html.ValidationMessageFor(m => m.invite_code, "", new { @class = "validation-error" })
+            </div>
+
+            <hr class="divider" />
+
+            <button type="submit" class="submit-btn">Join Community →</button>
+        }
+    </div>
+
+    <a href="@Url.Action("JoinOrCreateCommunityForm", "Community")" class="back-link">← Back to Community Hub</a>
 </div>
+
+<script>
+    function formatCode(input) {
+        let val = input.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        if (val.length > 4) val = val.slice(0, 4) + '-' + val.slice(4, 8);
+        input.value = val;
+    }
+</script>

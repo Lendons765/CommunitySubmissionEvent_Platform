@@ -108,16 +108,32 @@ namespace Community_Event_Submission_Platform.Service
             }
         }
 
+        public static DataTable GetAllUsers()
+        {
+            try
+            {
+                parameters.Clear();
+                var query = @"SELECT id, username, email, firstname, lastname, 
+                             address, role, created_date, deleted_date 
+                      FROM users";
+                return SqlRequest.ExecuteQuery(query, parameters);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
         public static DataTable ResetPassword(User.ResetPassword request)
         {
             try
             {
                 parameters.Clear();
                 parameters = new Dictionary<string, string>
-        {
-            { "@email", request.Email },
-            { "@newpassword", request.NewPassword }
-        };
+                {
+                    { "@email", request.Email },
+                    { "@newpassword", request.NewPassword }
+                };
 
                 var query = @"
                             UPDATE users 
@@ -185,6 +201,63 @@ namespace Community_Event_Submission_Platform.Service
                 return SqlRequest.ExecuteQuery(query, parameters);
             }
             catch(Exception)
+            {
+                throw;
+            }
+        }
+
+        // ─── DELETE USER ──────────────────────────────────────────────────────
+
+        public static DataTable DeleteUser(string user_id)
+        {
+            try
+            {
+                parameters.Clear();
+                parameters = new Dictionary<string, string>
+        {
+            { "@user_id",      user_id },
+            { "@deleted_date", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") }
+        };
+                var query = @"UPDATE users 
+                      SET deleted_date = @deleted_date 
+                      WHERE id = @user_id";
+                SqlRequest.ExecuteQuery(query, parameters);
+                return GetAllUsers();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        // ─── EDIT USER ────────────────────────────────────────────────────────
+
+        public static DataTable EditUser(string user_id, string firstname,
+                                          string lastname, string email, string role)
+        {
+            try
+            {
+                parameters.Clear();
+                parameters = new Dictionary<string, string>
+        {
+            { "@user_id",       user_id },
+            { "@firstname",     firstname },
+            { "@lastname",      lastname },
+            { "@email",         email },
+            { "@role",          role },
+            { "@modified_date", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") }
+        };
+                var query = @"UPDATE users 
+                      SET firstname     = @firstname,
+                          lastname      = @lastname,
+                          email         = @email,
+                          role          = @role,
+                          modified_date = @modified_date
+                      WHERE id = @user_id";
+                SqlRequest.ExecuteQuery(query, parameters);
+                return GetAllUsers();
+            }
+            catch (Exception)
             {
                 throw;
             }

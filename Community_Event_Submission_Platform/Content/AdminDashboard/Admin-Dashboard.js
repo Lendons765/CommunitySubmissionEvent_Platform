@@ -27,13 +27,16 @@ window.addEventListener('load', function () {
                     yAxisID: 'yUsers'
                 },
                 {
-                    type: 'bar',
+                    type: 'line',
                     label: 'All Events',
                     data: chartEventsData,
-                    backgroundColor: 'rgba(16,185,129,0.55)',
-                    hoverBackgroundColor: 'rgba(16,185,129,0.8)',
-                    borderRadius: 5,
-                    borderSkipped: false,
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16,185,129,0.08)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#10b981',
+                    borderWidth: 2.5,
                     yAxisID: 'yEvents'
                 }
             ]
@@ -82,14 +85,19 @@ window.addEventListener('load', function () {
             },
             scales: {
                 x: {
-                    grid: { color: 'rgba(255,255,255,0.04)' },
+                    grid: { color: 'rgba(0,0,0,0.04)' },
                     ticks: { color: '#6b7280', font: { size: 11 } }
                 },
                 yUsers: {
                     type: 'linear',
                     position: 'left',
-                    grid: { color: 'rgba(255,255,255,0.04)' },
-                    ticks: { color: '#818cf8', font: { size: 11 } },
+                    grid: { color: 'rgba(0,0,0,0.04)' },
+                    ticks: {
+                        color: '#818cf8',
+                        font: { size: 11 },
+                        stepSize: 1,
+                        precision: 0
+                    },
                     title: {
                         display: true,
                         text: 'Users',
@@ -104,7 +112,8 @@ window.addEventListener('load', function () {
                     ticks: {
                         color: '#34d399',
                         font: { size: 11 },
-                        stepSize: 2
+                        stepSize: 1,
+                        precision: 0
                     },
                     title: {
                         display: true,

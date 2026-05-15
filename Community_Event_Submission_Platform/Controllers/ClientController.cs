@@ -21,7 +21,24 @@ namespace Community_Event_Submission_Platform.Controllers
             ViewBag.Username = Session["username"].ToString();
             ViewBag.EventList = EventsService.GetAllEvents();
 
+            DataTable communities = CommunityService.GetAllCommunities();
+            if (communities != null && communities.Rows.Count > 0)
+                ViewBag.CommunityList = communities;
+
             return View();
+        }
+
+        public ActionResult MyCommunity() { 
+
+                if (Session["username"] == null)
+                    return RedirectToAction("Login", "Account");
+                ViewBag.Username = Session["username"].ToString();
+    
+                DataTable communities = CommunityService.GetAllCommunities();
+                if (communities != null && communities.Rows.Count > 0)
+                    ViewBag.CommunityList = communities;
+    
+                return View();
         }
 
         public ActionResult MyEvent()
@@ -61,6 +78,7 @@ namespace Community_Event_Submission_Platform.Controllers
             {
                 ViewBag.Message = "No events yet.";
             }
+            RedirectToAction("MyCommunity", "Community");
 
             return View();
         }

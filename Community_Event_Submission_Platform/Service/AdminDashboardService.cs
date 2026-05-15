@@ -130,10 +130,10 @@ namespace Community_Event_Submission_Platform.Service
             {
                 parameters.Clear();
                 var query = @"
-                    SELECT MONTH(created_date) AS m, YEAR(created_date) AS y, COUNT(*) AS cnt
+                    SELECT MONTH(event_date) AS m, YEAR(event_date) AS y, COUNT(*) AS cnt
                     FROM event_submission
-                    WHERE created_date >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 5 MONTH)
-                    GROUP BY YEAR(created_date), MONTH(created_date)
+                    WHERE event_date >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 5 MONTH)
+                    GROUP BY YEAR(event_date), MONTH(event_date)
                     ORDER BY y, m";
 
                 DataTable result = SqlRequest.ExecuteQuery(query, parameters);

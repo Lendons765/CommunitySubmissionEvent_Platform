@@ -1,0 +1,484 @@
+﻿.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.ev-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+    .ev-table thead {
+        background: #f8f9fa;
+    }
+
+        .ev-table thead th {
+            padding: 12px 16px;
+            font-weight: 500;
+            color: #6c757d;
+            border-bottom: 1px solid #e9ecef;
+            white-space: nowrap;
+        }
+
+    .ev-table tbody tr {
+        border-bottom: 1px solid #f1f3f5;
+        transition: background 0.15s;
+    }
+
+        .ev-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .ev-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+    .ev-table tbody td {
+        padding: 12px 16px;
+        vertical-align: middle;
+    }
+
+.ev-title {
+    font-weight: 500;
+    color: #212529;
+}
+
+.ev-desc {
+    color: #6c757d;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ev-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.ev-date {
+    font-size: 12px;
+    color: #495057;
+}
+
+.ev-location {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.ev-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.btn-ev-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    .btn-ev-edit:hover {
+        background: #ffc107;
+        color: #000;
+    }
+
+.btn-ev-del {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    .btn-ev-del:hover {
+        background: #dc3545;
+        color: #fff;
+    }
+
+/* Modal */
+.ev-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1050;
+    align-items: center;
+    justify-content: center;
+}
+
+    .ev-modal-bg.show {
+        display: flex;
+    }
+
+.ev-modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 560px;
+    max-width: 95vw;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.ev-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.ev-modal-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #212529;
+}
+
+.ev-modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6c757d;
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px;
+}
+
+    .ev-modal-close:hover {
+        color: #212529;
+    }
+
+.ev-modal-body {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.ev-form-full {
+    grid-column: 1 / -1;
+}
+
+.ev-form-half {
+    grid-column: span 1;
+}
+
+.ev-label {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.ev-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #fff;
+    color: #212529;
+}
+
+    .ev-input:focus {
+        outline: none;
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 3px rgba(13,110,253,0.1);
+    }
+
+.ev-img-preview {
+    margin-top: 8px;
+    max-height: 120px;
+    border-radius: 6px;
+    display: none;
+}
+
+.ev-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.btn-ev-cancel {
+    padding: 8px 16px;
+    font-size: 13px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: none;
+    color: #6c757d;
+    cursor: pointer;
+}
+
+    .btn-ev-cancel:hover {
+        background: #f8f9fa;
+    }
+
+.btn-ev-save {
+    padding: 8px 16px;
+    font-size: 13px;
+    border: 1px solid #0d6efd;
+    border-radius: 6px;
+    background: #0d6efd;
+    color: #fff;
+    cursor: pointer;
+}
+
+    .btn-ev-save:hover {
+        background: #0b5ed7;
+    }
+
+/* ── PAGE LOAD ─────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes rowIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Page header */
+.page-header {
+    animation: slideDown 0.4s ease both;
+}
+
+/* Card container */
+.ev-card,
+.usr-card,
+.cm-card {
+    animation: fadeSlideIn 0.45s ease both;
+}
+
+/* Table rows staggered */
+.ev-table tbody tr,
+.usr-table tbody tr,
+.cm-table tbody tr {
+    animation: rowIn 0.35s ease both;
+}
+
+    .ev-table tbody tr:nth-child(1),
+    .usr-table tbody tr:nth-child(1),
+    .cm-table tbody tr:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .ev-table tbody tr:nth-child(2),
+    .usr-table tbody tr:nth-child(2),
+    .cm-table tbody tr:nth-child(2) {
+        animation-delay: 0.10s;
+    }
+
+    .ev-table tbody tr:nth-child(3),
+    .usr-table tbody tr:nth-child(3),
+    .cm-table tbody tr:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+
+    .ev-table tbody tr:nth-child(4),
+    .usr-table tbody tr:nth-child(4),
+    .cm-table tbody tr:nth-child(4) {
+        animation-delay: 0.20s;
+    }
+
+    .ev-table tbody tr:nth-child(5),
+    .usr-table tbody tr:nth-child(5),
+    .cm-table tbody tr:nth-child(5) {
+        animation-delay: 0.25s;
+    }
+
+    .ev-table tbody tr:nth-child(6),
+    .usr-table tbody tr:nth-child(6),
+    .cm-table tbody tr:nth-child(6) {
+        animation-delay: 0.30s;
+    }
+
+    .ev-table tbody tr:nth-child(n+7),
+    .usr-table tbody tr:nth-child(n+7),
+    .cm-table tbody tr:nth-child(n+7) {
+        animation-delay: 0.35s;
+    }
+
+/* Alerts */
+.alert {
+    animation: slideDown 0.35s ease both;
+}
+
+/* ── HOVER EFFECTS ─────────────────────────────────────── */
+.ev-card,
+.usr-card,
+.cm-card {
+    transition: box-shadow 0.25s ease;
+}
+
+    .ev-card:hover,
+    .usr-card:hover,
+    .cm-card:hover {
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+.ev-table tbody tr,
+.usr-table tbody tr,
+.cm-table tbody tr {
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+    .ev-table tbody tr:hover,
+    .usr-table tbody tr:hover,
+    .cm-table tbody tr:hover {
+        background: #f0f4ff;
+        transform: translateX(2px);
+    }
+
+/* ── BUTTON ANIMATIONS ─────────────────────────────────── */
+.btn-ev-edit, .btn-ev-del, .btn-ev-add, .btn-ev-save, .btn-ev-cancel,
+.btn-usr-edit, .btn-usr-del, .btn-usr-save, .btn-usr-cancel, .btn-usr-disabled,
+.btn-cm-edit, .btn-cm-del, .btn-cm-restore, .btn-cm-add, .btn-cm-save, .btn-cm-cancel {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+    .btn-ev-edit:hover, .btn-ev-del:hover, .btn-ev-add:hover,
+    .btn-usr-edit:hover, .btn-usr-del:hover, .btn-cm-edit:hover,
+    .btn-cm-del:hover, .btn-cm-restore:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .btn-ev-edit:active, .btn-ev-del:active, .btn-ev-add:active,
+    .btn-usr-edit:active, .btn-usr-del:active, .btn-cm-edit:active,
+    .btn-cm-del:active, .btn-cm-restore:active {
+        transform: scale(0.96);
+        box-shadow: none;
+    }
+
+/* ── BADGE ANIMATIONS ──────────────────────────────────── */
+.ev-badge,
+.usr-badge, .usr-role,
+.cm-badge {
+    transition: transform 0.2s ease;
+}
+
+    .ev-badge:hover,
+    .usr-badge:hover,
+    .cm-badge:hover {
+        transform: scale(1.05);
+    }
+
+/* ── MODAL ANIMATIONS ──────────────────────────────────── */
+.ev-modal-bg,
+.usr-modal-bg,
+.cm-modal-bg {
+    animation: none;
+    transition: opacity 0.25s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+    .ev-modal-bg.show,
+    .usr-modal-bg.show,
+    .cm-modal-bg.show {
+        opacity: 1;
+        pointer-events: all;
+        animation: fadeIn 0.25s ease both;
+    }
+
+.ev-modal,
+.usr-modal,
+.cm-modal {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.ev-modal-bg.show .ev-modal,
+.usr-modal-bg.show .usr-modal,
+.cm-modal-bg.show .cm-modal {
+    animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── INPUT FOCUS ANIMATION ─────────────────────────────── */
+.ev-input,
+.usr-input,
+.cm-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}

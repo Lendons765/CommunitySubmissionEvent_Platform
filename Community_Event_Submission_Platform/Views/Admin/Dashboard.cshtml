@@ -1,115 +1,9 @@
-﻿@*@using Community_Event_Submission_Platform.Models
-    @model IEnumerable<Community>
-    @{
-
-        ViewBag.Title = "Dashboard";
-    }
-    <link rel="stylesheet" href="~/Content/AdminDashboard/Dashboard.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
-    <li class="nav-item">
-        <a class="sidebar-link" href="@Url.Action("Logout", "Client")" id="logoutBtn">
-            <i class="bi bi-box-arrow-right"></i> Logout
-        </a>
-    </li>
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success">
-            <i class="bi bi-check-circle me-1"></i> @TempData["Success"]
-        </div>
-    }
-
-    @if (ViewBag.Error != null)
-    {
-        <div class="alert alert-danger">
-            <strong>Error:</strong> @ViewBag.Error
-        </div>
-    }
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold mb-0">
-            <i class="bi bi-speedometer2 me-2 text-primary"></i>Admin Dashboard
-        </h4>
-        <a href="@Url.Action("Create", "Community")" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg me-1"></i>New Community
-        </a>
-    </div>
-
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card p-3 text-center">
-                <div class="fs-1 fw-bold text-primary">@(Model != null ? Model.Count() : 0)</div>
-                <div class="text-muted small">Communities</div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card p-3 text-center">
-                <div class="fs-1 fw-bold text-success">@(ViewBag.TotalMembers ?? 0)</div>
-                <div class="text-muted small">Total Members</div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card p-3 text-center">
-                <div class="fs-1 fw-bold text-warning">@(ViewBag.TotalNotices ?? 0)</div>
-                <div class="text-muted small">Published Notices</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="card p-3">
-        <h6 class="fw-semibold mb-3">All Communities</h6>
-        @if (Model == null || !Model.Any())
-        {
-            <p class="text-muted text-center py-4">
-                No communities yet. <a href="@Url.Action("Create", "Community")">Create one</a>.
-            </p>
-        }
-        else
-        {
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Privacy</th>
-                        <th>Created</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var c in Model)
-                    {
-                        <tr>
-                            <td class="fw-semibold">@c.name</td>
-                            <td>
-                                <span class="badge @(c.privacy == "public" ? "bg-success" : "bg-secondary")">
-                                    @c.privacy
-                                </span>
-                            </td>
-                            <td class="text-muted small">@c.created_date</td>
-                            <td class="text-end">
-                                <a href="@Url.Action("Members", "Community", new { community_id = c.id })" class="btn btn-outline-secondary btn-sm" title="Members">
-                                    <i class="bi bi-people"></i>
-                                </a>
-                                <a href="@Url.Action("Edit", "Community", new { id = c.id })" class="btn btn-outline-dark btn-sm" title="Edit">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
-                                <a href="@Url.Action("ConfirmDelete", "Community", new { id = c.id })" class="btn btn-outline-danger btn-sm" title="Delete">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        }
-    </div>*@
-
-
-
-@{
+﻿@{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewBag.Title = "Dashboard";
 }
 <link rel="stylesheet" href="~/Content/AdminDashboard/Dashboard.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
 
 @if (ViewBag.Error != null)
 {
@@ -167,6 +61,23 @@
             </div>
         </div>
 
+        <!-- Total Communities Card -->
+        <div class="stat-card">
+            <div class="stat-icon icon-users">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+            </div>
+            <div class="stat-info">
+                <p class="stat-label">Communities</p>
+                <p class="stat-value">@ViewBag.TotalCommunities</p>
+                <p class="stat-change neutral">&#9679; Total created</p>
+            </div>
+        </div>
+
     </div>
 
     <div class="dashboard-grid">
@@ -216,7 +127,6 @@
                                 string status = row["status"].ToString();
                                 string badgeClass = status == "Upcoming" ? "status-upcoming" : "status-done";
                                 string dateStr = Convert.ToDateTime(row["event_date"]).ToString("MMM dd, yyyy");
-
                                 <tr data-status="@status">
                                     <td>@row["title"]</td>
                                     <td>@dateStr</td>
@@ -238,7 +148,6 @@
     </div>
 </div>
 
-<!-- Inject server data as JS variables for Chart.js -->
 <script>
     var chartLabels     = @Html.Raw(ViewBag.ChartLabels     ?? "[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"]");
     var chartUsersData  = @Html.Raw(ViewBag.ChartUsersData  ?? "[0,0,0,0,0,0]");
@@ -258,6 +167,3 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="~/Content/AdminDashboard/Admin-Dashboard.js"></script>
-
-
-

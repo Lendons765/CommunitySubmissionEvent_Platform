@@ -1,93 +1,181 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewBag.Title = "Communities";
 }
 
+<link rel="stylesheet" href="~/Content/AdminDashboard/Communities.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
 
 @if (TempData["Success"] != null)
 {
-    <div class="alert alert-success">@TempData["Success"]</div>
+    <div class="alert alert-success">
+        <i class="bi bi-check-circle me-1"></i> @TempData["Success"]
+    </div>
 }
 @if (TempData["Error"] != null)
 {
-    <div class="alert alert-danger">@TempData["Error"]</div>
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-circle me-1"></i> @TempData["Error"]
+    </div>
 }
 
-<table class="table table-hover table-bordered align-middle">
-    <thead class="table-light">
-        <tr>
-            <th style="width: 5%;">#</th>
-            <th style="width: 20%;">Community Name</th>
-            <th style="width: 30%;">Description</th>
-            <th style="width: 15%;">Requested By</th>
-            <th style="width: 10%;">Privacy</th>
-            <th style="width: 10%;">Status</th>
-            <th style="width: 10%;">Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (ViewBag.PendingList != null && ViewBag.PendingList.Rows.Count > 0)
-        {
-            foreach (System.Data.DataRow item in ViewBag.PendingList.Rows)
+<div class="page-header">
+    <h4 class="page-title">
+        <i class="bi bi-people me-2"></i>All Communities
+    </h4>
+    <a href="@Url.Action("Create", "Community")" class="btn-cm-add">
+        <i class="bi bi-plus-lg me-1"></i> Create Community
+    </a>
+</div>
+
+<div class="cm-card">
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Community Name</th>
+                <th>Description</th>
+                <th>Created By</th>
+                <th>Created Date</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.PendingList != null && ViewBag.PendingList.Rows.Count > 0)
+            {
+                foreach (System.Data.DataRow item in ViewBag.PendingList.Rows)
+                {
+                    bool isDeleted = item["deleted_date"] != DBNull.Value;
+                    <tr class="@(isDeleted ? "cm-deleted" : "")">
+                        <td class="text-muted small">@item["community_id"]</td>
+                        <td class="cm-name @(isDeleted ? "cm-striked" : "")">
+                            @item["name"]
+                        </td>
+                        <td class="cm-desc">@item["description"]</td>
+                        <td class="cm-creator">
+                            <i class="bi bi-person-circle me-1"></i>
+                            @item["firstname"] @item["lastname"]
+                        </td>
+                        <td class="cm-date">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            @(item["created_date"].ToString().Substring(0, 10))
+                        </td>
+                        <td>
+                            @if (!isDeleted)
+                            {
+                                <span class="cm-badge cm-badge-active">
+                                    <i class="bi bi-check-circle me-1"></i>Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="cm-badge cm-badge-deleted">
+                                    <i class="bi bi-trash me-1"></i>Deleted
+                                </span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <div class="cm-actions">
+                                @if (!isDeleted)
+                                {
+                                    <button type="button" class="btn-cm-edit"
+                                            onclick="openEditModal(
+                                                '@item["community_id"]',
+                                                '@Html.Raw(item["name"].ToString().Replace("'", "\\'"))',
+                                                '@Html.Raw(item["description"].ToString().Replace("'", "\\'"))'
+                                            )">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </button>
+                                    <form action="@Url.Action("DeleteCommunity", "Admin")" method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Are you sure you want to delete this community?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="community_id" value="@item["community_id"]" />
+                                        <button type="submit" class="btn-cm-del">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form action="@Url.Action("RestoreCommunity", "Admin")" method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Restore this community?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="community_id" value="@item["community_id"]" />
+                                        <button type="submit" class="btn-cm-restore">
+                                            <i class="bi bi-arrow-counterclockwise"></i> Restore
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
             {
                 <tr>
-                    <td>@item["community_id"]</td>
-                    <td>@item["name"]</td>
-                    <td>@item["description"]</td>
-                    <td>@item["firstname"] @item["lastname"]</td>
-                    <td>
-                        @if (item["privacy"].ToString() == "public")
-                        {
-                            <span class="badge bg-info text-dark">
-                                <i class="bi bi-globe"></i> Public
-                            </span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">
-                                <i class="bi bi-lock"></i> Private
-                            </span>
-                        }
-                    </td>
-                    <td>
-                        <span class="badge bg-warning text-dark">
-                            <i class="bi bi-hourglass-split"></i> Pending
-                        </span>
-                    </td>
-                    <td>
-                        <!-- Approve -->
-                        <form action="@Url.Action("ApproveCommunity", "Admin")" method="post"
-                              style="display:inline;"
-                              onsubmit="return confirm('Approve this community?');">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="community_id" value="@item["community_id"]" />
-                            <button type="submit" class="btn btn-sm btn-success">
-                                <i class="bi bi-check-circle"></i> Approve
-                            </button>
-                        </form>
-
-                        <!-- Reject -->
-                        <form action="@Url.Action("RejectCommunity", "Admin")" method="post"
-                              style="display:inline;"
-                              onsubmit="return confirm('Reject this community request?');">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="community_id" value="@item["community_id"]" />
-                            <button type="submit" class="btn btn-sm btn-danger">
-                                <i class="bi bi-x-circle"></i> Reject
-                            </button>
-                        </form>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox me-2"></i>No communities found.
                     </td>
                 </tr>
             }
-        }
-        else
-        {
-            <tr>
-                <td colspan="7" class="text-center text-muted py-4">
-                    <i class="bi bi-inbox"></i> No pending community requests.
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+        </tbody>
+    </table>
+</div>
+
+<!-- Edit Community Modal -->
+<div class="cm-modal-bg" id="editCommunityModal">
+    <div class="cm-modal">
+        <div class="cm-modal-header">
+            <span class="cm-modal-title">
+                <i class="bi bi-pencil-square me-2"></i>Edit Community
+            </span>
+            <button class="cm-modal-close" onclick="closeEditModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <form method="post" action="@Url.Action("EditCommunity", "Admin")">
+            @Html.AntiForgeryToken()
+            <div class="cm-modal-body">
+                <input type="hidden" id="modal_community_id" name="community_id" />
+
+                <div class="cm-form-full">
+                    <label class="cm-label">Community Name <span class="text-danger">*</span></label>
+                    <input type="text" id="modal_name" name="name"
+                           class="cm-input" required placeholder="Community name" />
+                </div>
+
+                <div class="cm-form-full">
+                    <label class="cm-label">Description <span class="text-danger">*</span></label>
+                    <textarea id="modal_description" name="description"
+                              class="cm-input" rows="3" required
+                              placeholder="What is this community about?"></textarea>
+                </div>
+            </div>
+            <div class="cm-modal-footer">
+                <button type="button" class="btn-cm-cancel" onclick="closeEditModal()">
+                    <i class="bi bi-x-circle me-1"></i> Cancel
+                </button>
+                <button type="submit" class="btn-cm-save">
+                    <i class="bi bi-save me-1"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openEditModal(community_id, name, description) {
+        document.getElementById('modal_community_id').value = community_id;
+        document.getElementById('modal_name').value = name;
+        document.getElementById('modal_description').value = description;
+        document.getElementById('editCommunityModal').classList.add('show');
+    }
+
+    function closeEditModal() {
+        document.getElementById('editCommunityModal').classList.remove('show');
+    }
+</script>
