@@ -40,3 +40,30 @@ CREATE TABLE `event_submission` (
   PRIMARY KEY (event_id),
   FOREIGN KEY (submitter_id) REFERENCES users(id)
 );
+
+
+
+CREATE TABLE communities (
+    community_id INT IDENTITY(1,1) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    invite_code VARCHAR(20),
+    created_by INT,
+    created_date DATETIME DEFAULT GETDATE(),
+    modified_date DATETIME NULL,
+    deleted_date DATETIME NULL
+);
+
+
+CREATE TABLE community_members (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    community_id INT NOT NULL,
+    user_id INT NOT NULL,
+    role VARCHAR(20),
+    joined_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    attended TINYINT(1) DEFAULT 0,
+
+    CONSTRAINT fk_community_members_community
+        FOREIGN KEY (community_id)
+        REFERENCES communities(community_id)
+);
