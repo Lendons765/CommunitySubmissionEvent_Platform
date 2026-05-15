@@ -234,6 +234,7 @@
     <Content Include="Content\Community\Join.css" />
     <Content Include="Content\Community\JoinOrCreateCommunityForm.css" />
     <Content Include="Content\Community\MyCommunity.css" />
+    <Content Include="Content\Community\MyCommunityJoin.css" />
     <Content Include="Content\create-event.css" />
     <Content Include="Content\create-event.js" />
     <Content Include="Content\Create.css" />
@@ -304,6 +305,7 @@
     <Content Include="Views\Community\MyCommunity.cshtml" />
     <Content Include="Views\Community\MyJoinedCommunity.cshtml" />
     <Content Include="Views\Client\MyCommunity.cshtml" />
+    <Content Include="Views\Client\Details.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

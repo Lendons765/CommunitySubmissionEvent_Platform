@@ -3,7 +3,7 @@
     ViewBag.Title = "MyJoinedCommunity";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
+<link rel="stylesheet" href="~/Content/Community/MyCommunityJoin.css" />
 @if (TempData["SuccessMessage"] != null)
 {
     <div class="alert alert-success alert-dismissible fade show mx-3 mt-3" role="alert">
@@ -21,7 +21,6 @@
 }
 
 <div class="container py-4">
-
     @* ── Hero Card ── *@
     @if (ViewBag.CommunityList != null && ((System.Data.DataTable)ViewBag.CommunityList).Rows.Count > 0)
     {
@@ -199,8 +198,8 @@
     @* ── Action Buttons (member can submit but cannot manage) ── *@
     <div class="d-flex flex-wrap gap-2">
         @*<a href="@Url.Action("MyEvent", "Client")" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i> Submit an Event
-        </a>*@
+                <i class="bi bi-plus-lg me-1"></i> Submit an Event
+            </a>*@
         <a href="@Url.Action("Join", "Community")" class="btn btn-outline-success">
             <i class="bi bi-key me-1"></i> Join Another Community
         </a>

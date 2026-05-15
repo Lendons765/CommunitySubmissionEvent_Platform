@@ -83,6 +83,23 @@ namespace Community_Event_Submission_Platform.Controllers
             return View();
         }
 
+        public ActionResult Details(int id)
+        {
+            if (Session["username"] == null)
+                return RedirectToAction("Login", "Account");
+
+            ViewBag.Username = Session["username"].ToString();
+
+            // Load the event by its ID
+            DataTable eventDetail = EventsService.GetEventById(id);
+            if (eventDetail == null || eventDetail.Rows.Count == 0)
+                return HttpNotFound("Event not found.");
+
+            ViewBag.Event = eventDetail.Rows[0];
+
+            return View();
+        }
+
         [HttpPost]
         public ActionResult UpdateProfile(string username, string address, string bio)
         {

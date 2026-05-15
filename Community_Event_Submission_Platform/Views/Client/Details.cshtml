@@ -1,0 +1,12 @@
+﻿
+@{
+    ViewBag.Title = "Details";
+    var ev = ViewBag.Event as System.Data.DataRow;
+}
+
+<h2>@ev["title"]</h2>
+<p><strong>Date:</strong> @ev["event_date"]</p>
+<p><strong>Location:</strong> @ev["location"]</p>
+<p><strong>Description:</strong> @ev["description"]</p>
+
+<a href="@Url.Action("Home", "Client")" class="btn btn-default">← Back</a>
